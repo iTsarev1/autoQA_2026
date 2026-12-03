@@ -79,3 +79,12 @@ E   Response: {"code":404,"message":"Объект не найден.",...}
 Если в трейсбеке первая строка — это вызов фикстуры в теле теста (`ids = discount_request(data=data)`), а `beforeStages` зелёные — это фабричная фикстура. 
 Падение — в теле, а не в setup.
 ---
+
+3. Формула «что и где смотреть»
+                 Вопрос	                                     |               Куда смотреть
+Чем кончилась ошибка (какой статус, какой текст)             | Status Message (красный блок вверху)
+Где в коде упало (файл, строка, функция)	                 | Status Trace (столбик `файл.py:NN: in функция` под message)
+Что тест делал до этого (какие запросы к API, логин, данные) | Attachments → `log` (txt)
+Как выглядел UI в момент	                                 | Attachments → скриншот / Playwright trace
+Полный traceback (если в UI обрезан)	                     | `artifacts/allure-results/<uuid>-result.json` → поле `statusDetails.trace`
+Все упавшие тесты разом	                                     | Allure → вклад `Failed` или `Filters → Status = Failed/Broken`
