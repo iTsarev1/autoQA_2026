@@ -5,7 +5,7 @@ from selene import browser
 class Auth:
 
     def __init__(self):
-        pass
+        self.sign_in_button = browser.element('#kc-login')
 
     def open_browser(self):
         browser.open("https://vesna-market-dev.etpgpb.dev")
@@ -18,5 +18,5 @@ class Auth:
     def password(self, value):
         browser.element('#password').type(value)
 
-    def button_auth(self):
-        browser.click('#kc-login')
+    def click_sign_in(self):
+        self.sign_in_button.click()

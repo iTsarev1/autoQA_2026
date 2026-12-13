@@ -9,7 +9,7 @@ def test_auth():
     auth.open_browser()
     auth.login("dthrth")
     auth.password("ваерв")
-
+    # auth.button_auth()
 
 
 
