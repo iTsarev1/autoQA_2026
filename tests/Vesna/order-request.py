@@ -1,2 +1,11 @@
 import selenium
 from selenium.webdriver.common.by import By
+from pages.vesna.auth import Auth
+
+
+def test_auth():
+    auth = Auth
+
+
+
+
