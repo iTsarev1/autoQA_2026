@@ -9,6 +9,8 @@ class Auth:
 
     def open_browser(self):
         browser.open("https://vesna-market-dev.etpgpb.dev")
+        browser.all('[id^=google_ads][id$=container__]').with_(timeout=1).wait_until(have.size_greater_than_or_equal(3))
+        browser.all('[id^=google_ads][id$=container__]').perform(command.js.remove)
 
     def login(self, value):
         browser.element('#username').type(value)
