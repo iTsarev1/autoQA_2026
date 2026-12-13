@@ -6,6 +6,8 @@ from pages.vesna.auth import Auth
 def test_auth():
     auth = Auth
 
+    auth.open_browser()
+
 
 
 
