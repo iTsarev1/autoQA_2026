@@ -1,15 +1,19 @@
 import time
 from pages.vesna.auth import Auth
+from allure import epic, feature, story, title, description, dynamic
 
 
-def test_auth():
-    auth = Auth()
+class TestLogin:
+    @story('Авторизация на Vesna.Маркет')
+    @description('Тест проверяет успешную авторизацию')
+    def test_auth(self):
+        auth = Auth()
 
-    auth.open_browser()
-    auth.login("dthrth")
-    auth.password("ваерв")
-    auth.click_sign_in()
-    time.sleep(2)
+        auth.open_browser()
+        auth.login("dthrth")
+        auth.password("ваерв")
+        auth.click_sign_in()
+        time.sleep(2)
 
 
 
