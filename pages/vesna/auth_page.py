@@ -1,7 +1,6 @@
 from selene import have, command
 from selene import browser
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+from config import config2
 
 
 class Auth:
@@ -24,5 +23,7 @@ class Auth:
         self.sign_in_button.click()
 
     def open_main_page(self):
-        WebDriverWait(self.driver, 10).until(EC.url_contains("marketplaces"))
-        # жди до 15 сек, пока не откроется урл с "marketplaces"
+        try:
+            browser.should(have.url(config2.MAIN_PAGE_URL))
+        except TimeoutError:
+            raise AssertionError(f'Не открылась страница {config2.MAIN_PAGE_URL}')
