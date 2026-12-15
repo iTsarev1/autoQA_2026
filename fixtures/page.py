@@ -2,7 +2,7 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selene import browser, be, have
 import pytest
-from config import config
+from config import config1
 
 
 # Настройка профиля Chrome --раньше использовались. взял из GPT
@@ -19,9 +19,9 @@ def setup_browser():
 
     browser.config.driver = webdriver.Chrome(options=options) # Запускает браузер Chrome с переданными опциями, cвязывает Selene с драйвером браузера
                                                               # options=options передаёт настройки браузера (в нашем случае — headless режим)
-    browser.config.base_url = config.BASE_URL # Устанавливает базовый URL для браузера Selene
+    browser.config.base_url = config1.BASE_URL # Устанавливает базовый URL для браузера Selene
     # browser.config.driver_options = webdriver.FirefoxOptions() # Чтобы принудительно открыть в Firefox, а не Chrome
-    browser.open(config.BASE_URL)  # Открываем браузер один раз для всех тестов
+    browser.open(config1.BASE_URL)  # Открываем браузер один раз для всех тестов
 
     yield
     # Чтобы в конце теста очистить состояние браузера - очистка cookies browser.driver.delete_all_cookies()

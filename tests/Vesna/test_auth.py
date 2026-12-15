@@ -1,6 +1,7 @@
 import time
 from pages.vesna.auth_page import Auth
 from allure import epic, feature, story, title, description, dynamic
+from config import Config_Vesna_Market
 
 
 class TestLogin:
