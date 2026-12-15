@@ -1,5 +1,5 @@
 import time
-from pages.vesna.auth import Auth
+from pages.vesna.auth_page import Auth
 from allure import epic, feature, story, title, description, dynamic
 
 
