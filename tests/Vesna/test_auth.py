@@ -1,3 +1,5 @@
+import allure
+
 from pages.vesna.auth_page import Auth
 from allure import epic, feature, story, title, description, dynamic
 from config import config2
@@ -10,10 +12,13 @@ class TestLogin:
         auth = Auth()
 
         auth.open_browser()
-        auth.login(config2.USER_LOGIN)
-        auth.password(config2.USER_PASSWORD)
-        auth.click_sign_in()
-        auth.open_main_page()
+        with allure.step("Ввести логин и пароль"):
+            auth.login(config2.USER_LOGIN)
+            auth.password(config2.USER_PASSWORD)
+        with allure.step("Нажать кнопку Войти"):
+            auth.click_sign_in()
+        with allure.step("Проверка, что открылась основная страница после авторизации"):
+            auth.open_main_page()
 
 
 
