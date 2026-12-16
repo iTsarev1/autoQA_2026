@@ -27,3 +27,6 @@ class Auth:
             browser.should(have.url(config2.MAIN_PAGE_URL))
         except TimeoutError:
             raise AssertionError(f'Не открылась страница {config2.MAIN_PAGE_URL}')
+
+    def invalid_login(self):
+        browser.element('#username').type("invalid_login")

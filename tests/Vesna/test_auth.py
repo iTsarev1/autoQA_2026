@@ -21,5 +21,3 @@ class TestLogin:
             auth.open_main_page()
 
 
-
-
