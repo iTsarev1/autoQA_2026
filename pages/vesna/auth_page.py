@@ -30,3 +30,4 @@ class Auth:
 
     def invalid_login(self):
         browser.element('#username').type("invalid_login")
+        browser.element('.btn-error').should(have.text('Неверный логин или пароль'))
