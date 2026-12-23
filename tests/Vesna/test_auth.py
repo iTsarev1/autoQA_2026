@@ -25,4 +25,6 @@ class TestLogin:
     def test_auth_invalid_login(self):
         auth = Auth()
 
-        pass
+        auth.open_browser()
+        with allure.step("Ввести невалидное значения в поле логин и получить ошибку"):
+            auth.invalid_login()
