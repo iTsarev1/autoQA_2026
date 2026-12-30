@@ -159,3 +159,15 @@ Flaky тест — баг теста (или продукта), а не пово
 Чини сам или тащи того, кто сломал. «Это же Jenkins» — не отговорка.
 Не «лечи» красный билд пересбором без выяснения причины — он упадёт снова.
 
+
+3. Jenkins против GitLab CI
+Компания использует GitLab (gitlab.etpgpb.local) — там тот же CI/CD встроен:
+
+              |      Jenkins	              |        GitLab CI
+Что это	      | отдельный сервер	          |  часть GitLab
+Пайплайн в	  | Jenkinsfile (Groovy)	      |  .gitlab-ci.yml (YAML)
+Исполнители	  | агенты / ноды	              |  Runner'ы
+Секреты	      | Credentials	                  |  CI/CD Variables
+Триггеры	  | webhooks, cron, upstream	  |  push, schedule, webhook, triggers
+🎯 Идеи одинаковые (stages, артефакты, секреты, триггеры, красный пайплайн = инцидент). 
+Знание переносится: научился читать Jenkinsfile — .gitlab-ci.yml прочтёшь за вечер. Разница только в синтаксисе.
